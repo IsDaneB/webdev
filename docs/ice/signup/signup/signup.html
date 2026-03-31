@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Feed Sign Up</title>
+
+    <style>
+
+        body {
+            background: rgb(120, 96, 64);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            
+        }
+
+        #formContainer {
+            background: white;
+            border: 10px solid blue;
+            border-radius: 20px;
+            width: 300px;
+            position: absolute;
+            margin-top: 10px;
+           
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #title {
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+            margin-bottom: 20px;
+            background-image: url(images/jesus_feeds_5000.jpeg);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            height: 150px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-shadow: 2px 2px rgba(0, 0, 0, 0.7);
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            padding-top: 20px;
+        }
+
+        
+        #closeBtn {
+        position: absolute;         /* take the button out of normal flow */
+        top: 8px;                   /* distance from top of the container */
+        left: 8px;                  /* distance from left of the container */
+        border: none;
+        background: rgb(201, 200, 200);
+        font-weight: bold;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 4px 6px;
+        }
+        
+       
+        #myForm {
+        display: grid;
+        grid-template-columns: 110px 1fr; 
+        row-gap: 10px;
+        align-items: center;
+        font-size: 14px;
+        padding: 10px;
+        }
+
+        #news{
+            grid-column: span 2;
+            text-align: center;
+        }
+        #conditions{
+            grid-column: span 2;
+            text-align: center;
+        }
+        
+        #submit {
+            padding-left: 110px;
+        }
+
+        #base {
+            img {
+                width: 60px;
+                height: auto;
+            }
+            grid-column: span 2;
+            display: flex;
+           
+        }
+
+
+    </style>
+
+
+
+
+</head>
+
+<body>
+    <div id="formContainer">
+        <div id="title">
+            <h1>Daily Feed</h1>
+            <h2>Scripture a Day</h2>
+        </div>
+        <h3>Sign Up for Daily Scripture Feed</h3>
+        <form id="myForm">
+            <button type="button" id="closeBtn">X</button>
+            <label for="username">User Name:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label>Gender:</label>
+            <div>
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female" required>
+                <label for="female">Female</label>
+            </div>
+
+            <section id="news">
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter">Subscribe to newsletter</label>
+            </section>
+
+            <section id="conditions">
+                <input type="checkbox" id="conditions" name="conditions" required>
+                <label for="conditions">I acknowledge the terms and conditions</label>
+            </section>
+
+            <section id="submit">
+                <button type="submit">Submit</button>
+            </section>
+            <section id="base">
+                <img src="images/book_of_mormon.webp">
+                <img src="images/doctrine_and_covenants.webp">
+                <img src="images/new_testament.webp">
+                <img src="images/old_testament.webp">
+                <img src="images/pearl_of_great_price.webp">
+            </section>
+        </form>
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+        // Here is some Javascript to start looking forward to wdd131
+        document.getElementById("closeBtn").addEventListener("click", function () {
+            document.getElementById("formContainer").style.display = "none";
+         });
+        const form = document.getElementById('myForm');
+        const output = document.getElementById('output');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Stop form from actually submitting
+
+            const formData = new FormData(form);
+            const entries = [];
+
+            for (const [key, value] of formData.entries()) {
+                if (key == "password") {
+                    entries.push(`<strong>${key}</strong>: ${value} (you should probably encrypt the password)`);
+                } else {
+                    entries.push(`<strong>${key}</strong>: ${value}`);
+                }
+            }
+
+            output.innerHTML = `
+            <br>  
+            <h3>Here is the data that would be sent to the server:</h3>
+            <ul>
+                ${entries.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+            `;
+                });
+    </script>
+
+</body>
+
+</html>

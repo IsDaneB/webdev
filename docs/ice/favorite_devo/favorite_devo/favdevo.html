@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Favorite Devotionals</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-image">
+        <h1>My Favorite<br>Devotionals</h1>
+      </div>
+    </header>
+    <main>
+      <div class="content-box">
+        <!-- Add your devotional content here -->
+        <table>
+          <thead>
+            <tr>
+              <th>Speaker</th>
+              <th>Title</th>
+              <th>Location</th>
+              <th>Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pres Alvin F Meredith III</td>
+              <td>Go and Do Thou Likewise</td>
+              <td>Rexburg</td>
+              <td>2026</td>
+            </tr>
+            <tr>
+              <td>Elder Bruce C. & Sister Marie Hafen</td>
+              <td>“Severe Mercy” Love and Sacrifice</td>
+              <td>Rexburg</td>
+              <td>2026</td>
+            </tr>
+            <tr>
+              <td>President Dallin H. Oaks</td>
+              <td>Coming Closer to Jesus Christ</td>
+              <td>Provo</td>
+              <td>2026</td>
+            </tr>
+          </tbody>
+        </table>
+        <form class="devotional-form">
+          <h2>Add a New Devotional</h2>
+          <div class="form-group">
+            <label for="speaker">Speaker:</label>
+            <input type="text" id="speaker" name="speaker" required />
+          </div>
+          <div class="form-group">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required />
+          </div>
+          <div class="form-group">
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required />
+          </div>
+          <div class="form-group">
+            <label for="year">Year:</label>
+            <input type="number" id="year" name="year" required />
+          </div>
+          <button type="submit">Add Devotional</button>
+        </form>
+      </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
